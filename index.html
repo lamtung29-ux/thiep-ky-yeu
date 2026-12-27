@@ -71,7 +71,7 @@ body.opened .intro{opacity:0;visibility:hidden}
 .dear,.who{transition:opacity .5s}
 
 /* ===== THIỆP CHÍNH ===== */
-.stage{opacity:0;transform:translateY(18px);transition:opacity .9s .25s ease,transform .9s .25s ease}
+.stage{position:relative;z-index:1;opacity:0;transform:translateY(18px);transition:opacity .9s .25s ease,transform .9s .25s ease}
 body.opened .stage{opacity:1;transform:none}
 .wrap{width:min(720px,100%);margin:0 auto;padding:0 20px}
 section{padding:54px 0}
@@ -151,6 +151,54 @@ footer{text-align:center;padding:10px 0 54px;font-family:Bangers,sans-serif;lett
 }
 .plate svg,.plate img{width:40px;height:40px;object-fit:contain}
 .plate b{font-family:Bangers,sans-serif;font-weight:400;letter-spacing:.06em;color:var(--den);font-size:1.35rem}
+/* dấu ấn bằng logo */
+.seal{aspect-ratio:1;border-radius:50%}
+.seal svg{display:block;width:100%;height:auto}
+.seal.img{background:var(--giay);border:4px solid var(--do);box-shadow:0 0 0 3px var(--den),0 5px 12px rgba(0,0,0,.5);display:grid;place-items:center;width:62px}
+.seal.img img{width:72%;height:72%;object-fit:contain}
+.hint{margin-top:18px;font-family:Bangers,sans-serif;letter-spacing:.16em;color:var(--den);font-size:1rem;transition:opacity .4s}
+.opening .hint{opacity:0}
+/* khói khi phá ấn */
+.puff{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:3}
+.puff i{position:absolute;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#fff 0,#ece6d8 58%,transparent 72%)}
+.opening .puff i{animation:puff .95s ease-out forwards}
+@keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:.95}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(2.6)}}
+.opening .scroll{animation:shake .45s .05s linear}
+@keyframes shake{0%,100%{transform:translate(0)}20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-4px,-1px)}80%{transform:translate(3px,2px)}}
+/* tàn lửa bay lên */
+.embers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ember{position:absolute;bottom:-14px;border-radius:50%;background:#ffd27a;opacity:0;
+  box-shadow:0 0 8px 2px rgba(255,170,60,.85);animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),-108vh);opacity:0}}
+/* nút nhạc */
+.mute{display:none;position:fixed;right:16px;bottom:16px;z-index:5;width:46px;height:46px;border-radius:50%;
+  border:3px solid var(--den);background:var(--cam);color:var(--den);font:400 1.4rem Bangers,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--den)}
+body.opened.has-music .mute{display:block}
+.mute.off{opacity:.6;text-decoration:line-through}
+.mute:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.embers,.puff{display:none}.opening .scroll{animation:none}}
+/* nhân vật */
+.hero{position:absolute;bottom:0;z-index:0;pointer-events:none;height:min(74vh,660px);width:auto;max-width:34vw;object-fit:contain;object-position:bottom;
+  filter:drop-shadow(0 10px 16px rgba(0,0,0,.45));transition:transform .9s cubic-bezier(.5,0,.8,.4),opacity .6s}
+.hl{left:2vw;animation:inL .9s cubic-bezier(.2,.9,.3,1) both}
+.hr{right:2vw;animation:inR .9s .15s cubic-bezier(.2,.9,.3,1) both}
+@keyframes inL{from{transform:translateX(-120%)}to{transform:none}}
+@keyframes inR{from{transform:translateX(120%)}to{transform:none}}
+.opening .hl{transform:translateX(-130%);opacity:0}
+.opening .hr{transform:translateX(130%);opacity:0}
+.side{position:fixed;bottom:0;z-index:0;pointer-events:none;width:clamp(160px,calc((100vw - 760px)/2 - 24px),360px);height:auto;max-height:78vh;object-fit:contain;
+  opacity:0;visibility:hidden;transition:opacity 1s .6s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.sl{left:12px;object-position:left bottom}.sr{right:12px;object-position:right bottom}
+body.opened .side{opacity:1;visibility:visible}
+.foot-heroes{display:none}
+@media (max-width:1199px){
+  .side{display:none}
+  .foot-heroes{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin-bottom:12px}
+  .foot-heroes img{height:170px;width:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+}
+@media (max-width:700px){.hero{height:34vh;max-width:30vw}}
+@media (prefers-reduced-motion:reduce){.hl,.hr{animation:none}}
 @media (max-width:480px){.paper-card{padding:26px 20px}.count b{font-size:1.9rem}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s !important;transition-delay:0s !important}}
 </style>
@@ -158,21 +206,24 @@ footer{text-align:center;padding:10px 0 54px;font-family:Bangers,sans-serif;lett
 <body>
 
 <div class="intro" id="intro">
+  <span class="embers" id="embers" aria-hidden="true"></span>
   <div>
-    <p class="dear">Thư triệu tập gửi</p>
+    <p class="dear" id="dear">Thư triệu tập gửi</p>
     <p class="who" id="who">Chiến hữu</p>
     <div class="scroll" aria-hidden="true">
       <div class="roll">
         <div class="paper"></div>
         <div class="cap l"></div><div class="cap r"></div>
         <span class="cord a"></span><span class="cord b"></span>
-        <svg class="seal" viewBox="0 0 60 60">
+        <div class="seal" id="seal"><svg viewBox="0 0 60 60">
           <circle cx="30" cy="30" r="27" fill="#c0261f" stroke="#14141c" stroke-width="3"/>
           <path d="M30 30m0-3a3 3 0 1 1-3 3a6 6 0 1 1 6 6a10 10 0 1 1-10-10a14 14 0 1 1 14 14" fill="none" stroke="#f6efe0" stroke-width="3" stroke-linecap="round"/>
-        </svg>
+        </svg></div>
+        <div class="puff" aria-hidden="true"><i style="--x:-90px;--y:-40px;animation-delay:0s"></i><i style="--x:80px;--y:-50px;animation-delay:0.04s"></i><i style="--x:-60px;--y:50px;animation-delay:0.08s"></i><i style="--x:70px;--y:45px;animation-delay:0.02s"></i><i style="--x:0px;--y:-70px;animation-delay:0.06s"></i><i style="--x:-110px;--y:5px;animation-delay:0.1s"></i><i style="--x:110px;--y:0px;animation-delay:0.05s"></i></div>
       </div>
     </div>
     <button class="open-btn" id="openBtn" type="button">Chạm để mở phong ấn</button>
+    <p class="hint" id="hint"></p>
   </div>
 </div>
 
@@ -222,14 +273,24 @@ footer{text-align:center;padding:10px 0 54px;font-family:Bangers,sans-serif;lett
       <div class="gallery" id="gallery"></div>
     </section>
 
-    <footer id="foot"></footer>
+    <footer><div class="foot-heroes" id="footHeroes"></div><p id="foot"></p></footer>
   </div>
 </main>
+
+<button class="mute" id="mute" type="button" aria-label="Bật hoặc tắt nhạc">♪</button>
+<audio id="bgm" loop preload="none"></audio>
 
 <script>
 /* ===== CHỈNH THÔNG TIN Ở ĐÂY ===== */
 const CONFIG = {
-  introName: "Chiến hữu",           // chữ hiện ở trang mở đầu
+  introTop:    "Thư triệu tập gửi",        // dòng nhỏ phía trên tên
+  introName:   "Chiến hữu",                // tên hiện ở trang mở đầu (bị thay bởi ?ten=...)
+  introButton: "Chạm để mở phong ấn",      // chữ trên nút
+  introHint:   "Nhiệm vụ hạng S · Tuyệt mật", // dòng nhỏ dưới nút (để trống nếu không cần)
+  heroLeft:    "naruto.webp",              // nhân vật bên trái (để trống = không hiện)
+  heroRight:   "kakashi.webp",             // nhân vật bên phải
+  sealImage:   "logo.png",                 // logo đóng trên dấu ấn cuộn giấy (để trống = dấu xoáy mẫu)
+  music:       "nhac.mp3",                 // file nhạc nền (để trống = không phát nhạc)
   yearTag:   "CLASS OF 2027",
   owner:     "Nguyễn Tùng Lâm",
   sub:       "Lớp 12 Tin · Trường THPT chuyên Nguyễn Trãi",
@@ -261,6 +322,43 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const guestName = (new URLSearchParams(location.search).get("ten")||"").slice(0,40);
 
 $("who").textContent = guestName || CONFIG.introName;
+$("dear").textContent = CONFIG.introTop;
+$("openBtn").textContent = CONFIG.introButton;
+$("hint").textContent = CONFIG.introHint || "";
+if (CONFIG.sealImage){
+  const sl = $("seal");
+  sl.classList.add("img");
+  sl.innerHTML = `<img src="${esc(CONFIG.sealImage)}" alt="">`;
+}
+/* tàn lửa */
+for (let i=0;i<18;i++){
+  const e = document.createElement("b");
+  e.className = "ember";
+  const sz = 3 + Math.random()*5;
+  e.style.cssText = `left:${Math.random()*100}%;width:${sz}px;height:${sz}px;--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(5+Math.random()*6).toFixed(1)}s;animation-delay:${(Math.random()*8).toFixed(1)}s`;
+  $("embers").appendChild(e);
+}
+/* nhân vật */
+function hero(src, cls, parent){
+  if (!src) return;
+  const im = new Image();
+  im.src = src; im.alt = ""; im.className = cls; im.decoding = "async";
+  parent.appendChild(im);
+}
+hero(CONFIG.heroLeft,  "hero hl", $("intro"));
+hero(CONFIG.heroRight, "hero hr", $("intro"));
+hero(CONFIG.heroLeft,  "side sl", document.body);
+hero(CONFIG.heroRight, "side sr", document.body);
+hero(CONFIG.heroLeft,  "", $("footHeroes"));
+hero(CONFIG.heroRight, "", $("footHeroes"));
+
+/* nhạc nền */
+const bgm = $("bgm");
+if (CONFIG.music){ bgm.src = CONFIG.music; document.body.classList.add("has-music"); }
+$("mute").addEventListener("click", () => {
+  if (bgm.paused){ bgm.play().catch(()=>{}); $("mute").classList.remove("off"); }
+  else { bgm.pause(); $("mute").classList.add("off"); }
+});
 $("guest").textContent = guestName || CONFIG.defaultGuest;
 $("yearTag").textContent = "✦ " + CONFIG.yearTag + " ✦";
 $("sub").textContent = CONFIG.sub;
@@ -293,6 +391,7 @@ $("openBtn").addEventListener("click", () => {
   if (opened) return;
   opened = true;
   $("intro").classList.add("opening");
+  if (CONFIG.music){ bgm.volume = .6; bgm.play().catch(()=>{}); }
   setTimeout(() => {
     document.body.classList.add("opened");
     $("title").focus({preventScroll:true});
