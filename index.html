@@ -149,7 +149,7 @@ footer{text-align:center;padding:10px 0 54px;font-family:Bangers,sans-serif;lett
   position:relative;z-index:1;min-width:150px;height:62px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:10px;
   background:linear-gradient(135deg,#eef1f6,#9aa6b5 45%,#d7dee8);border:3px solid var(--den);border-radius:6px;box-shadow:0 4px 0 rgba(0,0,0,.45);
 }
-.plate svg,.plate img{width:34px;height:34px;object-fit:contain}
+.plate svg,.plate img{width:40px;height:40px;object-fit:contain}
 .plate b{font-family:Bangers,sans-serif;font-weight:400;letter-spacing:.06em;color:var(--den);font-size:1.35rem}
 @media (max-width:480px){.paper-card{padding:26px 20px}.count b{font-size:1.9rem}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s !important;transition-delay:0s !important}}
@@ -234,8 +234,8 @@ const CONFIG = {
   owner:     "Nguyễn Tùng Lâm",
   sub:       "Lớp 12 Tin · Trường THPT chuyên Nguyễn Trãi",
   emblemText:"12 TIN",              // chữ khắc trên huy hiệu băng đô
-  emblemImage:"",                   // ví dụ "img/logo.png" (logo bạn tự thiết kế)
-  coverImage:"",                    // ví dụ "img/bia.jpg" (để trống = nền mẫu)
+  emblemImage:"logo.png",           // logo trên băng đô (để trống = dấu xoáy mẫu)
+  coverImage:"bia.jpg",             // ảnh trong khung bìa (để trống = nền mẫu)
   defaultGuest:"Tri Kỉ",
   message:   "Mình là Nguyễn Tùng Lâm, lớp 12 Tin. Ba năm sát cánh bên nhau sắp khép lại, mình mời bạn đến cùng chụp thật nhiều ảnh và giữ lại những ngày cuối của thanh xuân áo trắng.",
 
@@ -247,10 +247,10 @@ const CONFIG = {
 
   quote: "Có những ngày rất bình thường, đến khi nhìn lại mới thấy đó là tuổi trẻ.",
   memories: [
-    {src:"img/anh-01.jpg"},
-    {src:"img/anh-02.jpg"},
-    {src:"img/anh-03.jpg"},
-    {src:"img/anh-04.jpg"}
+    {src:"anh-01.jpg"},
+    {src:"anh-02.jpg"},
+    {src:"anh-03.jpg"},
+    {src:"anh-04.jpg"}
   ],
   footer: "Hẹn gặp bạn nhé!"
 };
@@ -273,7 +273,13 @@ $("venue").textContent = CONFIG.venue;
 $("map").href = CONFIG.mapUrl;
 $("quote").textContent = "“" + CONFIG.quote + "”";
 $("foot").textContent = CONFIG.footer;
-if (CONFIG.coverImage) $("photo").style.background = `url("${CONFIG.coverImage}") center/cover`;
+if (CONFIG.coverImage){
+  const ph = $("photo");
+  ph.style.backgroundImage = `url("${CONFIG.coverImage}")`;
+  ph.style.backgroundSize = "cover";
+  ph.style.backgroundPosition = "center 30%";
+  ph.style.backgroundRepeat = "no-repeat";
+}
 document.title = "Thư triệu tập – " + CONFIG.owner;
 
 $("gallery").innerHTML = CONFIG.memories.map(m =>
