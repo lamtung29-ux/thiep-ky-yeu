@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thư triệu tập Kỷ yếu – Nguyễn Tùng Lâm</title>
-<meta name="description" content="Thư triệu tập kỷ yếu của Nguyễn Tùng Lâm, lớp 12 Tin, THPT chuyên Nguyễn Trãi.">
+<title>Thư mời kỷ yếu – Nguyễn Tùng Lâm</title>
+<meta name="description" content="Thư mời kỷ yếu của Nguyễn Tùng Lâm, lớp 12 Tin, THPT chuyên Nguyễn Trãi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -156,6 +156,7 @@ footer{text-align:center;padding:10px 0 54px;font-family:Bangers,sans-serif;lett
 .seal svg{display:block;width:100%;height:auto}
 .seal.img{background:var(--giay);border:4px solid var(--do);box-shadow:0 0 0 3px var(--den),0 5px 12px rgba(0,0,0,.5);display:grid;place-items:center;width:62px}
 .seal.img img{width:72%;height:72%;object-fit:contain}
+.dear:empty{display:none}
 .hint{margin-top:18px;font-family:Bangers,sans-serif;letter-spacing:.16em;color:var(--den);font-size:1rem;transition:opacity .4s}
 .opening .hint{opacity:0}
 /* khói khi phá ấn */
@@ -208,8 +209,8 @@ body.opened .side{opacity:1;visibility:visible}
 <div class="intro" id="intro">
   <span class="embers" id="embers" aria-hidden="true"></span>
   <div>
-    <p class="dear" id="dear">Thư triệu tập gửi</p>
-    <p class="who" id="who">Chiến hữu</p>
+    <p class="dear" id="dear"></p>
+    <p class="who" id="who">Thư mời</p>
     <div class="scroll" aria-hidden="true">
       <div class="roll">
         <div class="paper"></div>
@@ -232,7 +233,7 @@ body.opened .side{opacity:1;visibility:visible}
 
     <section class="cover">
       <p class="cover-top" id="yearTag"></p>
-      <h1 id="title" tabindex="-1">Thư triệu tập</h1>
+      <h1 id="title" tabindex="-1">Thư mời kỷ yếu</h1>
       <p class="cover-sub" id="sub"></p>
       <p class="owner" id="owner"></p>
       <div class="headband" aria-hidden="true">
@@ -254,7 +255,7 @@ body.opened .side{opacity:1;visibility:visible}
 
     <section>
       <p class="label">Thời gian &amp; địa điểm</p>
-      <h2>Điểm <em>tập kết</em></h2>
+      <h2>Hẹn <em>gặp nhau</em></h2>
       <div class="paper-card">
         <p class="when-text" id="when"></p>
         <p class="venue" id="venue"></p>
@@ -283,8 +284,9 @@ body.opened .side{opacity:1;visibility:visible}
 <script>
 /* ===== CHỈNH THÔNG TIN Ở ĐÂY ===== */
 const CONFIG = {
-  introTop:    "Thư triệu tập gửi",        // dòng nhỏ phía trên tên
-  introName:   "Chiến hữu",                // tên hiện ở trang mở đầu (bị thay bởi ?ten=...)
+  introTop:    "",                         // dòng nhỏ phía trên (để trống = không hiện)
+  introName:   "Thư mời",                  // chữ lớn ở trang mở đầu
+  introTopGuest:"Thư mời gửi",             // dòng nhỏ khi link có ?ten=... (khi đó chữ lớn là tên khách)
   introButton: "Chạm để mở phong ấn",      // chữ trên nút
   introHint:   "Nhiệm vụ hạng S · Tuyệt mật", // dòng nhỏ dưới nút (để trống nếu không cần)
   heroLeft:    "naruto.webp",              // nhân vật bên trái (để trống = không hiện)
@@ -321,8 +323,8 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const guestName = (new URLSearchParams(location.search).get("ten")||"").slice(0,40);
 
-$("who").textContent = guestName || CONFIG.introName;
-$("dear").textContent = CONFIG.introTop;
+$("who").textContent  = guestName || CONFIG.introName;
+$("dear").textContent = guestName ? CONFIG.introTopGuest : CONFIG.introTop;
 $("openBtn").textContent = CONFIG.introButton;
 $("hint").textContent = CONFIG.introHint || "";
 if (CONFIG.sealImage){
@@ -378,7 +380,7 @@ if (CONFIG.coverImage){
   ph.style.backgroundPosition = "center 30%";
   ph.style.backgroundRepeat = "no-repeat";
 }
-document.title = "Thư triệu tập – " + CONFIG.owner;
+document.title = "Thư mời kỷ yếu – " + CONFIG.owner;
 
 $("gallery").innerHTML = CONFIG.memories.map(m =>
   `<figure>${m.src ? `<img src="${esc(m.src)}" alt="Ảnh kỷ niệm" loading="lazy">`
